@@ -1,0 +1,3 @@
+export function getSeason(now = new Date()) { const month=now.getMonth()+1, day=now.getDate(); if(month===12 && day>=24) return 'christmas'; if(month===1 && day<=7) return 'new-year'; return 'coming-soon'; }
+export function getNextMidnight(now = new Date()) { const next=new Date(now); next.setHours(24,0,0,0); return next; }
+export function getCountdown(target, now = new Date()) { const ms=Math.max(0,target-now); return {days:Math.floor(ms/86400000),hours:Math.floor(ms/3600000)%24,minutes:Math.floor(ms/60000)%60,seconds:Math.floor(ms/1000)%60}; }
