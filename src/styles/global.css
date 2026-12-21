@@ -80,3 +80,20 @@ footer>a:not(.brand){color:var(--primary);font-weight:700;text-decoration:none}
 .journey-secondary{display:inline-flex;align-items:center;gap:8px;margin-top:26px;color:var(--primary);font-size:13px;font-weight:700;text-decoration:none}
 @media(max-width:760px){.christmas-tree{right:2%;bottom:25px;transform:scale(.72);transform-origin:bottom right}.journey-page{padding:35px 22px 70px}.back-link{margin-bottom:42px}.journey-grid{grid-template-columns:1fr;gap:14px;margin-top:38px}.journey-grid article{padding:22px}.journey-page>h1{font-size:clamp(48px,12vw,68px)}}
 @media(prefers-reduced-motion:reduce){.tree-light,.tree-top{animation:none}}
+
+/* FAQ is a distinct, softly tinted panel rather than a continuation of the section above. */
+.faq-section{max-width:1180px;margin:34px auto 72px;padding:66px 54px 58px;background:#edf1f2;border:1px solid #d5dfe1;border-radius:26px;box-shadow:0 16px 38px #2738490a}
+.theme-newyear .faq-section{background:#172944;border-color:#304765;box-shadow:0 16px 38px #00000018}
+.faq-heading{display:grid;grid-template-columns:1fr minmax(230px,300px);align-items:end;gap:30px;margin-bottom:38px}
+.faq-heading h2{margin:0}
+.faq-first-line{display:inline-flex;align-items:center}
+.faq-list{display:grid;gap:12px}
+.faq-item{border:1px solid #d2dce0!important;border-radius:13px;background:#fff!important;overflow:hidden;box-shadow:0 5px 15px #2738490a}
+.theme-newyear .faq-item{background:#203653!important;border-color:#3b5473!important}
+.faq-item summary{padding:22px 24px;display:grid;grid-template-columns:42px 1fr 22px;align-items:center;gap:12px;cursor:pointer;list-style:none;color:var(--text)}
+.faq-item summary::-webkit-details-marker{display:none}
+.faq-item[open]{border-color:#b58b55!important;box-shadow:0 8px 22px #b58b5518}
+.faq-item>p{margin:0;padding:0 58px 23px 78px;color:var(--muted);font-size:13px;line-height:1.85}
+.faq-plus{font-size:22px;color:var(--primary);font-weight:500;transition:transform .2s}
+.faq-item[open] .faq-plus{transform:rotate(45deg)}
+@media(max-width:760px){.faq-section{margin:20px 14px 48px;padding:38px 18px;border-radius:18px}.faq-heading{grid-template-columns:1fr;gap:12px;margin-bottom:25px}.faq-item summary{padding:18px 14px;grid-template-columns:30px 1fr 18px;gap:8px;font-size:13px}.faq-item>p{padding:0 18px 20px 52px}.faq-first-line{gap:0}}
