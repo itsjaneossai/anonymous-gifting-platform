@@ -48,3 +48,35 @@ footer>a:not(.brand){color:var(--primary);font-weight:700;text-decoration:none}
 .final-cta{scroll-margin-top:28px}
 #send-gift,#create-page,#faq{scroll-margin-top:28px}
 @media(max-width:760px){.faq-title-wrap{padding-right:44px}.faq-heading-icon{width:28px;height:28px}.faq-heading>p{margin-top:18px}}
+
+
+/* Seasonal artwork: animated Christmas tree and warm twinkle */
+.brand{gap:8px}.brand-word{display:inline-flex;gap:0;white-space:nowrap;letter-spacing:-.7px}.brand-word .brand-light{margin-left:0}
+.faq-heading h2{margin:0}.faq-first-line{position:relative;display:inline-flex;align-items:flex-start;gap:9px}
+.faq-heading-icon{width:27px;height:27px;flex:none;color:var(--primary);stroke-width:1.8;margin-top:8px;filter:drop-shadow(0 0 7px color-mix(in srgb,var(--primary) 35%,transparent))}
+.christmas-tree{position:absolute;right:9%;bottom:45px;width:116px;height:178px;z-index:1;filter:drop-shadow(0 10px 12px #5d704522)}
+.tree-top{position:absolute;left:48px;top:0;width:20px;height:20px;color:#c18a36;animation:tree-star-glow 2s ease-in-out infinite}
+.tree-layer{position:absolute;left:50%;transform:translateX(-50%);width:0;height:0;border-left:var(--w) solid transparent;border-right:var(--w) solid transparent;border-bottom:var(--h) solid #47785f;filter:drop-shadow(0 3px 0 #2d5944)}
+.tree-layer.one{top:22px;--w:38px;--h:54px}.tree-layer.two{top:54px;--w:50px;--h:66px}.tree-layer.three{top:91px;--w:62px;--h:76px}
+.tree-trunk{position:absolute;bottom:0;left:51px;width:14px;height:23px;background:#94633d;border-radius:2px}
+.tree-light{position:absolute;width:7px;height:7px;border-radius:50%;background:#f8d46c;box-shadow:0 0 8px 3px #f8d46c99;animation:tree-twinkle 1.8s ease-in-out infinite alternate}
+.tree-light.l1{left:38px;top:64px}.tree-light.l2{left:73px;top:86px;animation-delay:.5s}.tree-light.l3{left:30px;top:119px;animation-delay:.9s}.tree-light.l4{left:83px;top:133px;animation-delay:1.2s}
+@keyframes tree-twinkle{from{opacity:.35;transform:scale(.7)}to{opacity:1;transform:scale(1.35)}}
+@keyframes tree-star-glow{0%,100%{filter:drop-shadow(0 0 2px #d8a94a);transform:scale(.9)}50%{filter:drop-shadow(0 0 10px #d8a94a);transform:scale(1.2)}}
+.journey-page{max-width:1080px;margin:0 auto;padding:50px 28px 100px;min-height:calc(100vh - 150px)}
+.back-link{display:inline-flex;align-items:center;gap:8px;color:var(--muted);text-decoration:none;font-size:13px;font-weight:600;margin-bottom:55px}
+.journey-kicker{display:flex;align-items:center;gap:9px;color:var(--primary);font-size:11px;font-weight:800;letter-spacing:2px}
+.journey-page>h1{font-size:clamp(52px,7vw,82px);line-height:1.05;margin:22px 0}
+.journey-page>h1 em{color:var(--primary)}
+.journey-lead{max-width:620px;color:var(--muted);font-size:17px;line-height:1.8}
+.journey-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;margin:55px 0 35px}
+.journey-grid article{position:relative;padding:28px;border:1px solid var(--line);border-radius:18px;background:var(--surface);box-shadow:0 12px 28px #182a3a0c}
+.journey-grid article>span{position:absolute;right:25px;top:25px;color:var(--primary);font-size:11px;font-weight:800}
+.journey-grid article>svg{width:27px;height:27px;color:var(--primary);margin:12px 0 22px}
+.journey-grid h2{font:500 22px 'Playfair Display';letter-spacing:-.4px;margin:0 0 12px;color:var(--text)}
+.journey-grid p,.journey-notice p{color:var(--muted);font-size:13px;line-height:1.8}
+.journey-notice{padding:24px 28px;border-left:4px solid var(--primary);border-radius:0 14px 14px 0;background:color-mix(in srgb,var(--primary) 9%,var(--surface))}
+.journey-notice strong{color:var(--text);font-size:14px}.journey-notice p{margin-bottom:0}
+.journey-secondary{display:inline-flex;align-items:center;gap:8px;margin-top:26px;color:var(--primary);font-size:13px;font-weight:700;text-decoration:none}
+@media(max-width:760px){.christmas-tree{right:2%;bottom:25px;transform:scale(.72);transform-origin:bottom right}.journey-page{padding:35px 22px 70px}.back-link{margin-bottom:42px}.journey-grid{grid-template-columns:1fr;gap:14px;margin-top:38px}.journey-grid article{padding:22px}.journey-page>h1{font-size:clamp(48px,12vw,68px)}}
+@media(prefers-reduced-motion:reduce){.tree-light,.tree-top{animation:none}}
