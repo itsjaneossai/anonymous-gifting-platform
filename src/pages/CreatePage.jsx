@@ -19,6 +19,8 @@ export default function CreatePage(){
  const [busy,setBusy]=useState(false);
  const [status,setStatus]=useState('');
  const [statusKind,setStatusKind]=useState('info');
+ const backendReady=isSupabaseConfigured;
+ const [showPassword,setShowPassword]=useState(false);
  const update=(key)=>(event)=>{const value=key==='username'?event.target.value.replace(/[^A-Za-z0-9_]/g,'').slice(0,24):event.target.value;setForm(current=>({...current,[key]:value}));setPreview(false);};
  const publish=async(user)=>{
   const {error}=await supabase.from('profiles').update({
@@ -50,7 +52,6 @@ export default function CreatePage(){
   }finally{setBusy(false);}
  };
  const previewTheme=({ 'sunday-brunch':'preview-warm','emerald-affair':'preview-emerald','lavender-daydream':'preview-lavender','quiet-edit':'preview-quiet','coastal-day':'preview-coastal','after-hours':'preview-afterhours','celestial':'preview-celestial' })[form.theme]||'preview-warm';
- const senderUrl='/send?recipient='+encodeURIComponent(form.username.trim());
  return <main className="journey-page create-flow">
   <a className="back-link" href="/"><ArrowLeft size={16}/> Back to Little Happiness</a>
   <div className="journey-kicker"><Gift size={16}/> YOUR OWN LITTLE CORNER</div>
@@ -62,10 +63,10 @@ export default function CreatePage(){
     <label>Display name<input required minLength="2" maxLength="40" value={form.displayName} onChange={update('displayName')} placeholder="What should people call you?" autoComplete="nickname"/></label>
     <label>Choose your page username<div className="username-field"><span>@</span><input required pattern="[A-Za-z0-9_]{3,24}" minLength="3" maxLength="24" value={form.username} onChange={update('username')} placeholder="yourname" autoComplete="username" title="Use 3–24 letters, numbers or underscores."/></div><small>3–24 letters, numbers or underscores. Availability is checked when the page is saved.</small></label>
     <label>Email address<input required type="email" value={form.email} onChange={update('email')} placeholder="you@example.com" autoComplete="email"/></label>
-    <label>Password<input required type="password" minLength="8" maxLength="72" value={form.password} onChange={update('password')} placeholder="At least 8 characters" autoComplete={mode==='signup'?'new-password':'current-password'}/><small>Use at least 8 characters.</small></label>
+    <label>Password<input required type={showPassword?'text':'password'} minLength="8" maxLength="72" value={form.password} onChange={update('password')} placeholder="At least 8 characters" autoComplete={mode==='signup'?'new-password':'current-password'}/><small>Use at least 8 characters.</small><button type="button" className="password-toggle" onClick={()=>setShowPassword(value=>!value)}>{showPassword?'Hide password':'Show password'}</button></label>
     <label>A short message<textarea maxLength="180" rows="3" value={form.message} onChange={update('message')} placeholder="A little note for the people visiting your page…"/></label>
     <label>Page style<select value={form.theme} onChange={update('theme')}>{themes.map(theme=><option key={theme.value} value={theme.value}>{theme.label}</option>)}</select></label>
-    <button className="button-primary create-submit" type="submit" disabled={busy}>{busy?'Please wait…':mode==='signup'?'Create my account':'Sign in & publish'} <ArrowUpRight size={16}/></button>
+    {!backendReady&&<div className="backend-notice" role="status"><strong>Account setup is not connected yet.</strong><span>The form is ready, but account creation needs the Supabase project URL, public key and database migrations. No account will be created until that connection is configured.</span></div>}<button className="button-primary create-submit" type="submit" disabled={busy||!backendReady} title={!backendReady?'Supabase connection is required':''}>{busy?'Please wait…':mode==='signup'?'Create my account':'Sign in & publish'} <ArrowUpRight size={16}/></button>
     <button className="auth-mode-toggle" type="button" onClick={()=>{setMode(mode==='signup'?'signin':'signup');setStatus('');}}>{mode==='signup'?'Already registered? Sign in':'New to Little Happiness? Create an account'}</button>
     <p className="form-footnote"><ShieldCheck size={15}/> Your email and password are private and never appear on your public page.</p>
     {status&&<p className={'auth-status '+statusKind} role="status">{status}</p>}
@@ -78,7 +79,7 @@ export default function CreatePage(){
      <h2>{form.displayName||'Your name here'}</h2>
      <p>{form.message||'A little note will appear here for your visitors.'}</p>
      <span className="preview-handle">@{form.username||'yourname'}</span>
-     <a className="preview-gift" href={senderUrl}><Gift size={19}/> Send a little happiness <ArrowUpRight size={14}/></a>
+
     </div>
     {preview?<div className="preview-feedback"><CheckCircle2 size={17}/> Preview updated.</div>:<p className="preview-hint">Your page preview updates as you personalise it.</p>}
     <div className="privacy-mini"><LockKeyhole size={15}/> Recipient contact and payout details are kept out of the public page.</div>
