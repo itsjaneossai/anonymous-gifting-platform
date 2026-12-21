@@ -3,6 +3,7 @@ import { ArrowLeft, Gift, Heart, Link2, Search, ShieldCheck, LockKeyhole } from 
 import { supabase, isSupabaseConfigured } from '../lib/supabase.js';
 
 const initialRecipient=new URLSearchParams(window.location.search).get('recipient')||'';
+const supportedCurrencies=(import.meta.env.VITE_FIAT_CURRENCIES||'NGN').split(',').map(value=>value.trim().toUpperCase()).filter(value=>['NGN','USD','GBP','EUR'].includes(value));
 function normaliseRecipient(input){
  const value=input.trim();
  try{if(value.includes('/@'))return decodeURIComponent(value.split('/@').pop().split(/[?#/]/)[0]);}catch{return '';}
@@ -12,7 +13,7 @@ function normaliseRecipient(input){
 export default function SendGift(){
  const [recipient,setRecipient]=useState(initialRecipient);
  const [amount,setAmount]=useState('2500');
- const [currency,setCurrency]=useState('NGN');
+ const [currency,setCurrency]=useState(supportedCurrencies[0]||'NGN');
  const [email,setEmail]=useState('');
  const [message,setMessage]=useState('');
  const [busy,setBusy]=useState(false);
@@ -57,9 +58,9 @@ export default function SendGift(){
   <h1>Send a little<br/><em>happiness.</em></h1>
   <p className="journey-lead">Choose your gift and leave a note. Your identity stays hidden from the recipient.</p>
   <form className="gift-checkout-form" onSubmit={checkout}>
-   <label>Gift amount<div className="amount-entry"><span>{currency==='NGN'?'₦':currency==='USD'?'$':currency==='GBP'?'£':'€'}</span><input required type="number" min="100" step="0.01" value={amount} onChange={e=>setAmount(e.target.value)}/><select aria-label="Currency" value={currency} onChange={e=>setCurrency(e.target.value)}><option value="NGN">NGN</option><option value="USD">USD</option><option value="GBP">GBP</option><option value="EUR">EUR</option></select></div></label>
+   <label>Gift amount<div className="amount-entry"><span>{currency==='NGN'?'₦':currency==='USD'?'$':currency==='GBP'?'£':'€'}</span><input required type="number" min="100" step="0.01" value={amount} onChange={e=>setAmount(e.target.value)}/><select aria-label="Currency" value={currency} onChange={e=>setCurrency(e.target.value)}>{supportedCurrencies.map(code=><option key={code} value={code}>{code}</option>)}</select></div></label>
    <label>Email for your payment receipt<input type="email" required autoComplete="email" value={email} onChange={e=>setEmail(e.target.value)} placeholder="you@example.com"/></label>
-   <small className="field-explanation">Your email is shared with the payment provider for checkout and receipts. It is never shown to the recipient.</small>
+   <small className="field-explanation">Your email is shared with the payment provider for checkout and receipts. It is never shown to the recipient. Currency options appear only when enabled for this checkout.</small>
    <label>A message (optional)<textarea maxLength="500" rows="4" value={message} onChange={e=>setMessage(e.target.value)} placeholder="Write something lovely…"/></label>
    <div className="checkout-privacy"><LockKeyhole size={16}/><span>The recipient sees your gift amount and message, not your email or payment details. Card/bank details are entered on the payment provider’s secure checkout page.</span></div>
    <button className="button-primary create-submit" type="submit" disabled={busy||!isSupabaseConfigured}>{busy?'Opening secure checkout…':'Continue to secure payment'} <Gift size={17}/></button>
