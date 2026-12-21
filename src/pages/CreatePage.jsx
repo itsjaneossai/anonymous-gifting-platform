@@ -1,37 +1,73 @@
 import { useState } from 'react';
-import { ArrowLeft, ArrowUpRight, Gift, ShieldCheck, Eye, CheckCircle2 } from 'lucide-react';
+import { ArrowLeft, ArrowUpRight, Gift, ShieldCheck, Eye, CheckCircle2, LockKeyhole } from 'lucide-react';
+import { isSupabaseConfigured, supabase } from '../lib/supabase.js';
 
 const themes = [
- {value:'warm',label:'Warm & classic'},
- {value:'midnight',label:'Midnight sparkle'},
- {value:'minimal',label:'Soft & minimal'},
- {value:'winter',label:'Winter frost'},
- {value:'rose',label:'Rose gold'},
- {value:'garden',label:'Garden party'},
- {value:'newyear',label:'Midnight celebration'}
+ {value:'sunday-brunch',label:'Sunday Brunch'},
+ {value:'emerald-affair',label:'Emerald Affair'},
+ {value:'lavender-daydream',label:'Lavender Daydream'},
+ {value:'quiet-edit',label:'The Quiet Edit'},
+ {value:'coastal-day',label:'Coastal Day'},
+ {value:'after-hours',label:'After Hours'},
+ {value:'celestial',label:'Celestial'}
 ];
 
 export default function CreatePage(){
- const [form,setForm]=useState({displayName:'',username:'',contact:'',message:'',theme:'warm'});
+ const [form,setForm]=useState({displayName:'',username:'',email:'',password:'',message:'',theme:'sunday-brunch'});
+ const [mode,setMode]=useState('signup');
  const [preview,setPreview]=useState(false);
+ const [busy,setBusy]=useState(false);
+ const [status,setStatus]=useState('');
+ const [statusKind,setStatusKind]=useState('info');
  const update=(key)=>(event)=>{const value=key==='username'?event.target.value.replace(/[^A-Za-z0-9_]/g,'').slice(0,24):event.target.value;setForm(current=>({...current,[key]:value}));setPreview(false);};
- const submit=(event)=>{event.preventDefault();setPreview(true);};
+ const publish=async(user)=>{
+  const {error}=await supabase.from('profiles').update({
+   username:form.username.trim(),display_name:form.displayName.trim(),
+   page_message:form.message.trim(),theme:form.theme,is_published:true,updated_at:new Date().toISOString()
+  }).eq('id',user.id);
+  if(error)throw error;
+  setStatus('Your account is ready and your page has been published. Your public page link is /@'+form.username.trim()+'.');
+  setStatusKind('success');
+ };
+ const submit=async(event)=>{
+  event.preventDefault();setStatus('');
+  if(!isSupabaseConfigured){setStatus('Account creation is not connected yet. Add the Supabase project URL and anon key to Vercel environment variables, then apply the database migrations.');setStatusKind('warning');return;}
+  setBusy(true);
+  try{
+   if(mode==='signup'){
+    const {data,error}=await supabase.auth.signUp({email:form.email.trim(),password:form.password,options:{data:{username:form.username.trim(),display_name:form.displayName.trim(),page_message:form.message.trim(),theme:form.theme}}});
+    if(error)throw error;
+    if(data.session&&data.user){await publish(data.user);}
+    else{setStatus('Account request received. Check your email to confirm your address, then return here and choose “I already have an account” to sign in and publish your page.');setStatusKind('success');}
+   }else{
+    const {data,error}=await supabase.auth.signInWithPassword({email:form.email.trim(),password:form.password});
+    if(error)throw error;
+    await publish(data.user);
+   }
+  }catch(error){
+   setStatus(error?.message||'Something went wrong. Please try again.');
+   setStatusKind('warning');
+  }finally{setBusy(false);}
+ };
  const senderUrl='/send?recipient='+encodeURIComponent(form.username.trim());
  return <main className="journey-page create-flow">
   <a className="back-link" href="/"><ArrowLeft size={16}/> Back to Little Happiness</a>
   <div className="journey-kicker"><Gift size={16}/> YOUR OWN LITTLE CORNER</div>
   <h1>Make a page<br/><em>that feels like you.</em></h1>
-  <p className="journey-lead">Start with the details people will see when they visit your gifting page. You can preview the look before anything is published.</p>
+  <p className="journey-lead">Create your account, choose your page look and publish your own Little Happiness link.</p>
   <div className="create-layout">
    <form className="create-form" onSubmit={submit}>
-    <div className="form-heading"><span>01 / YOUR PAGE</span><h2>Tell us about your page</h2><p>These details shape your public profile.</p></div>
+    <div className="form-heading"><span>01 / YOUR PAGE</span><h2>{mode==='signup'?'Create your page':'Publish your page'}</h2><p>{mode==='signup'?'Set up your account and personalise your public profile.':'Sign in to publish or update your page.'}</p></div>
     <label>Display name<input required minLength="2" maxLength="40" value={form.displayName} onChange={update('displayName')} placeholder="What should people call you?" autoComplete="nickname"/></label>
-    <label>Choose your page username<div className="username-field"><span>@</span><input required pattern="[A-Za-z0-9_]{3,24}" minLength="3" maxLength="24" value={form.username} onChange={update('username')} placeholder="yourname" autoComplete="username" title="Use 3–24 letters, numbers or underscores."/></div><small>3–24 letters, numbers or underscores. Usernames must be unique when publishing.</small></label>
-    <label>Email address or phone number<input required type="text" inputMode="email" value={form.contact} onChange={update('contact')} placeholder="you@example.com or +234…" pattern="(?:[^\s@]+@[^\s@]+\.[^\s@]+|\+?[0-9][0-9\s()\-]{7,18})" title="Enter a valid email address or phone number, including country code." autoComplete="email"/></label>
+    <label>Choose your page username<div className="username-field"><span>@</span><input required pattern="[A-Za-z0-9_]{3,24}" minLength="3" maxLength="24" value={form.username} onChange={update('username')} placeholder="yourname" autoComplete="username" title="Use 3–24 letters, numbers or underscores."/></div><small>3–24 letters, numbers or underscores. Availability is checked when the page is saved.</small></label>
+    <label>Email address<input required type="email" value={form.email} onChange={update('email')} placeholder="you@example.com" autoComplete="email"/></label>
+    <label>Password<input required type="password" minLength="8" maxLength="72" value={form.password} onChange={update('password')} placeholder="At least 8 characters" autoComplete={mode==='signup'?'new-password':'current-password'}/><small>Use at least 8 characters.</small></label>
     <label>A short message<textarea maxLength="180" rows="3" value={form.message} onChange={update('message')} placeholder="A little note for the people visiting your page…"/></label>
     <label>Page style<select value={form.theme} onChange={update('theme')}>{themes.map(theme=><option key={theme.value} value={theme.value}>{theme.label}</option>)}</select></label>
-    <button className="button-primary create-submit" type="submit"><Eye size={17}/> Preview my page <ArrowUpRight size={16}/></button>
-    <p className="form-footnote"><ShieldCheck size={15}/> Your contact details won't appear on your public page.</p>
+    <button className="button-primary create-submit" type="submit" disabled={busy}>{busy?'Please wait…':mode==='signup'?'Create my account':'Sign in & publish'} <ArrowUpRight size={16}/></button>
+    <button className="auth-mode-toggle" type="button" onClick={()=>{setMode(mode==='signup'?'signin':'signup');setStatus('');}}>{mode==='signup'?'Already registered? Sign in':'New to Little Happiness? Create an account'}</button>
+    <p className="form-footnote"><ShieldCheck size={15}/> Your email and password are private and never appear on your public page.</p>
+    {status&&<p className={'auth-status '+statusKind} role="status">{status}</p>}
    </form>
    <aside className="create-preview">
     <div className="preview-top"><span><Eye size={15}/> LIVE PREVIEW</span><span>PUBLIC PAGE</span></div>
@@ -43,7 +79,8 @@ export default function CreatePage(){
      <span className="preview-handle">@{form.username||'yourname'}</span>
      <a className="preview-gift" href={senderUrl}><Gift size={19}/> Send a little happiness <ArrowUpRight size={14}/></a>
     </div>
-    {preview?<div className="preview-feedback"><CheckCircle2 size={17}/> Preview updated. This is a local preview; registration and publishing still need to be connected.</div>:<p className="preview-hint">Your changes appear here as you type. Select “Preview my page” to validate the form and confirm your design.</p>}
+    {preview?<div className="preview-feedback"><CheckCircle2 size={17}/> Preview updated.</div>:<p className="preview-hint">Your page preview updates as you personalise it.</p>}
+    <div className="privacy-mini"><LockKeyhole size={15}/> Recipient contact and payout details are kept out of the public page.</div>
    </aside>
   </div>
  </main>;
