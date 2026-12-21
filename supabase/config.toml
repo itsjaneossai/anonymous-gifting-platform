@@ -1,0 +1,7 @@
+project_id = "little-happiness"
+
+[functions.create-fiat-checkout]
+verify_jwt = false
+
+[functions.flutterwave-webhook]
+verify_jwt = false
