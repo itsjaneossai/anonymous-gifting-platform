@@ -2,7 +2,7 @@ import { useEffect, useState } from 'react';
 import { ArrowLeft, ArrowUpRight, Gift, LogOut, Wallet, Landmark, ShieldCheck } from 'lucide-react';
 import { isSupabaseConfigured, supabase } from '../lib/supabase.js';
 
-const money=(minor,currency)=>new Intl.NumberFormat(undefined,{style:'currency',currency:currency==='USDC'?'USD':currency,maximumFractionDigits:2}).format(Number(minor)/100)+(currency==='USDC'?' USDC':'');
+const money=(minor,currency)=>new Intl.NumberFormat(undefined,{style:'currency',currency:currency==='USDC'?'USD':currency,maximumFractionDigits:2}).format(Number(minor)/(currency==='USDC'?1000000:100))+(currency==='USDC'?' USDC':'');
 export default function Dashboard(){
  const [loading,setLoading]=useState(true);
  const [user,setUser]=useState(null);
