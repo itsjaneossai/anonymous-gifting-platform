@@ -30,7 +30,7 @@ export default function App() {
         <a href="#why" onClick={() => setMenu(false)}>Why anonymous?</a>
         <a href="#faq" onClick={() => setMenu(false)}>FAQs</a>
       </nav>
-      <a className="header-cta" href="#create-page">Create your page <ArrowUpRight size={16} /></a>
+      <a className="header-cta" href="#create-details">Create your page <ArrowUpRight size={16} /></a>
       <button className="menu-toggle" onClick={() => setMenu(!menu)} aria-label="Toggle menu">{menu ? <X /> : <Menu />}</button>
     </header>
     <main id="top">
