@@ -21,6 +21,7 @@ export default function CreatePage(){
  const [statusKind,setStatusKind]=useState('info');
  const backendReady=isSupabaseConfigured;
  const [showPassword,setShowPassword]=useState(false);
+ const [published,setPublished]=useState(false);
  const update=(key)=>(event)=>{const value=key==='username'?event.target.value.replace(/[^A-Za-z0-9_]/g,'').slice(0,24):event.target.value;setForm(current=>({...current,[key]:value}));setPreview(false);};
  const publish=async(user)=>{
   const {error}=await supabase.from('profiles').update({
@@ -30,6 +31,7 @@ export default function CreatePage(){
   if(error)throw error;
   setStatus('Your account is ready and your page has been published. Your public page link is /@'+form.username.trim()+'.');
   setStatusKind('success');
+  setPublished(true);
  };
  const submit=async(event)=>{
   event.preventDefault();setStatus('');
@@ -70,6 +72,7 @@ export default function CreatePage(){
     <button className="auth-mode-toggle" type="button" onClick={()=>{setMode(mode==='signup'?'signin':'signup');setStatus('');}}>{mode==='signup'?'Already registered? Sign in':'New to Little Happiness? Create an account'}</button>
     <p className="form-footnote"><ShieldCheck size={15}/> Your email and password are private and never appear on your public page.</p>
     {status&&<p className={'auth-status '+statusKind} role="status">{status}</p>}
+    {published&&<a className="dashboard-next-link" href="/dashboard">Open my dashboard <ArrowUpRight size={15}/></a>}
    </form>
    <aside className="create-preview">
     <div className="preview-top"><span><Eye size={15}/> LIVE PREVIEW</span><span>PUBLIC PAGE</span></div>
