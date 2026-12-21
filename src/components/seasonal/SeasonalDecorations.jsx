@@ -1,1 +1,13 @@
-import {Gift,Sparkles,Snowflake,Star} from 'lucide-react';export default function SeasonalDecorations({season}){if(season==='christmas')return <div className="seasonal-art christmas-art" aria-hidden="true"><span className="ornament ornament-one"/><span className="ornament ornament-two"/><Gift className="art-gift" size={74}/><Snowflake className="flake flake-one" size={28}/><Snowflake className="flake flake-two" size={18}/><span className="ribbon ribbon-one"/><div className="christmas-tree"><Star className="tree-top" fill="currentColor"/><i className="tree-layer one"/><i className="tree-layer two"/><i className="tree-layer three"/><i className="tree-trunk"/><i className="tree-light l1"/><i className="tree-light l2"/><i className="tree-light l3"/><i className="tree-light l4"/></div></div>;return <div className="seasonal-art newyear-art" aria-hidden="true"><span className="firework fw-one"/><span className="firework fw-two"/><span className="firework fw-three"/><Sparkles className="art-sparkle" size={76}/></div>}
+import {Gift,Sparkles,Snowflake,Star} from 'lucide-react';
+export default function SeasonalDecorations({season}){
+ if(season==='christmas')return <div className="seasonal-art christmas-art" aria-hidden="true">
+  <span className="ornament ornament-one"/><span className="ornament ornament-two"/><span className="ornament ornament-three"/>
+  <Gift className="art-gift gift-float" size={78}/>
+  <Snowflake className="flake flake-one"/><Snowflake className="flake flake-two"/><Snowflake className="flake flake-three"/>
+  <span className="ribbon ribbon-one"/>
+  <div className="light-arc arc-one"/><div className="light-arc arc-two"/>
+  <Star className="glow-star star-one" fill="currentColor"/><Star className="glow-star star-two" fill="currentColor"/>
+  <span className="sparkle-dot dot-one"/><span className="sparkle-dot dot-two"/><span className="sparkle-dot dot-three"/>
+ </div>;
+ return <div className="seasonal-art newyear-art" aria-hidden="true"><span className="firework fw-one"/><span className="firework fw-two"/><span className="firework fw-three"/><Sparkles className="art-sparkle" size={76}/></div>;
+}
