@@ -234,3 +234,11 @@ footer>a:not(.brand){color:var(--primary);font-weight:700;text-decoration:none}
 .checkout-privacy{display:flex;gap:10px;align-items:flex-start;padding:14px;border-radius:11px;background:color-mix(in srgb,var(--primary) 9%,var(--surface));color:var(--muted);font-size:11px;line-height:1.7}
 .checkout-privacy svg{flex:none;color:var(--primary);margin-top:1px}
 @media(max-width:600px){.gift-checkout-form{padding:20px}.amount-entry{gap:5px}.amount-entry select{padding:8px 5px}}
+
+.payment-result{max-width:650px;margin:45px 0;padding:38px;border:1px solid var(--line);border-radius:22px;background:var(--surface);box-shadow:0 16px 38px #17283b0c}
+.payment-result>svg{color:var(--primary)}
+.payment-result h1{font-size:clamp(38px,5vw,54px);line-height:1.12;margin:20px 0 12px}
+.payment-result p{font-size:14px;line-height:1.8;color:var(--muted)}
+.payment-result small{display:block;margin-top:22px;padding-top:18px;border-top:1px solid var(--line);font-size:11px;line-height:1.7;color:var(--muted)}
+.payment-result.success>svg{color:#43885d}
+.payment-result.cancelled>svg{color:#a4773e}
