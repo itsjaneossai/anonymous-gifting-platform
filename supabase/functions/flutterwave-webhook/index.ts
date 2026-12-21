@@ -31,7 +31,7 @@ Deno.serve(async (req) => {
     if (eventError || !event) throw eventError ?? new Error("Could not register webhook event.");
 
     const transactionId = String(payload?.data?.id ?? "");
-    if (!transactionId || !["charge.completed", "transfer.completed"].includes(eventType)) {
+    if (!transactionId || eventType !== "charge.completed") {
       await db.from("webhook_events").update({ processed_at: new Date().toISOString() }).eq("id", event.id);
       return json({ received: true });
     }
@@ -51,7 +51,7 @@ Deno.serve(async (req) => {
     if (paymentError || !payment) throw paymentError ?? new Error("Payment reference not found.");
 
     const { data: gift, error: giftError } = await db
-      .from("gifts").select("id,amount_minor,currency,status").eq("id", payment.gift_id).single();
+      .from("gifts").select("id,intent_id,amount_minor,currency,status").eq("id", payment.gift_id).single();
     if (giftError || !gift) throw giftError ?? new Error("Gift record not found.");
 
     const expectedAmount = Number(gift.amount_minor) / 100;
@@ -75,7 +75,7 @@ Deno.serve(async (req) => {
         status: "confirmed", confirmed_at: now,
       }).eq("id", gift.id).eq("status", "pending");
       if (updateGiftError) throw updateGiftError;
-      await db.from("gift_intents").update({ status: "confirmed" }).eq("id", (await db.from("gifts").select("intent_id").eq("id", gift.id).single()).data?.intent_id);
+      await db.from("gift_intents").update({ status: "confirmed" }).eq("id", gift.intent_id);
     }
 
     await db.from("payment_transactions").update({
