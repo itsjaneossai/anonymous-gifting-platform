@@ -49,6 +49,7 @@ export default function CreatePage(){
    setStatusKind('warning');
   }finally{setBusy(false);}
  };
+ const previewTheme=({ 'sunday-brunch':'preview-warm','emerald-affair':'preview-emerald','lavender-daydream':'preview-lavender','quiet-edit':'preview-quiet','coastal-day':'preview-coastal','after-hours':'preview-afterhours','celestial':'preview-celestial' })[form.theme]||'preview-warm';
  const senderUrl='/send?recipient='+encodeURIComponent(form.username.trim());
  return <main className="journey-page create-flow">
   <a className="back-link" href="/"><ArrowLeft size={16}/> Back to Little Happiness</a>
@@ -71,7 +72,7 @@ export default function CreatePage(){
    </form>
    <aside className="create-preview">
     <div className="preview-top"><span><Eye size={15}/> LIVE PREVIEW</span><span>PUBLIC PAGE</span></div>
-    <div className={'preview-card preview-'+form.theme}>
+    <div className={'preview-card '+previewTheme}>
      <div className="preview-avatar"><Gift size={26}/></div>
      <p className="preview-label">A LITTLE HAPPINESS</p>
      <h2>{form.displayName||'Your name here'}</h2>
