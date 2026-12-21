@@ -34,3 +34,17 @@ footer>a:not(.brand){color:var(--primary);font-weight:700;text-decoration:none}
 .coming-card{padding:48px 38px;border:1px solid #d9c5a5;border-radius:28px;background:#fffdf8;box-shadow:0 24px 65px #6b51301c}
 .coming-note{background:#fff8eb;border:1px solid #d9bd8e;color:#75501e}
 @media(max-width:760px){.faq-section{padding:68px 22px 76px}.faq-heading{display:block}.faq-heading>p{margin-top:18px}.faq-item{padding:0 13px}.faq-item summary{grid-template-columns:30px 1fr 22px;gap:8px;font-size:13px}.faq-item>p{margin-left:38px}.closing-strip{margin-left:18px;margin-right:18px}.header-cta{border-width:1.5px}}
+
+
+/* FAQ and CTA refinements */
+.faq-heading{align-items:center}
+.faq-title-wrap{position:relative;display:inline-block;padding-right:54px}
+.faq-title-wrap h2{margin:0}
+.faq-heading-icon{position:absolute;right:0;top:4px;width:34px;height:34px;color:var(--primary);stroke-width:1.8}
+.faq-heading>p{margin:0}
+.faq-item summary{cursor:pointer}
+.step-link{display:inline-flex;align-items:center;gap:7px;margin-top:12px;color:var(--primary);font-size:12px;font-weight:700;text-decoration:none}
+.step-link:hover{text-decoration:underline;text-underline-offset:4px}
+.final-cta{scroll-margin-top:28px}
+#send-gift,#create-page,#faq{scroll-margin-top:28px}
+@media(max-width:760px){.faq-title-wrap{padding-right:44px}.faq-heading-icon{width:28px;height:28px}.faq-heading>p{margin-top:18px}}
