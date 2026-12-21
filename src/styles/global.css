@@ -172,3 +172,17 @@ footer>a:not(.brand){color:var(--primary);font-weight:700;text-decoration:none}
 @keyframes orbit-turn{from{rotate:0deg}to{rotate:360deg}}
 @keyframes year-glow{0%,100%{opacity:.78;filter:drop-shadow(0 0 5px #f5bd4540)}50%{opacity:1;filter:drop-shadow(0 0 18px #f5bd45a0)}}
 @media(prefers-reduced-motion:reduce){.newyear-orbit,.newyear-year,.newyear-star{animation:none}}
+
+/* Refined evergreen silhouette and warm garland */
+.christmas-tree{width:126px;height:184px;right:8%;bottom:38px}
+.tree-layer{width:auto;height:auto;border:0;filter:drop-shadow(0 5px 4px #244b3a33);background:linear-gradient(115deg,#315d49 0%,#477b5c 46%,#244c3d 100%);clip-path:polygon(50% 0,100% 100%,0 100%)}
+.tree-layer.one{top:19px;left:37px;width:52px;height:65px}
+.tree-layer.two{top:48px;left:22px;width:82px;height:88px}
+.tree-layer.three{top:83px;left:5px;width:116px;height:98px}
+.tree-layer:after{content:'';position:absolute;inset:0;background:linear-gradient(90deg,transparent,#ffffff13,transparent)}
+.christmas-tree:before,.christmas-tree:after{content:'';position:absolute;z-index:2;left:25px;width:76px;height:52px;border-bottom:2px solid #f1ce78;border-radius:50%;transform:rotate(-13deg);filter:drop-shadow(0 0 4px #f5d98b99)}
+.christmas-tree:before{top:63px}
+.christmas-tree:after{top:104px;left:13px;width:101px;height:48px}
+.tree-light{z-index:3;width:6px;height:6px;background:#ffe18a;box-shadow:0 0 7px 3px #ffe18a99,0 0 16px #f7c85b66}
+.tree-light.l1{left:47px;top:69px}.tree-light.l2{left:81px;top:92px}.tree-light.l3{left:34px;top:126px}.tree-light.l4{left:88px;top:145px}
+.tree-trunk{z-index:1;left:55px;width:16px;height:23px;background:linear-gradient(90deg,#754b30,#ad7950,#754b30)}
