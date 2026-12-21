@@ -30,6 +30,8 @@ Use `supabase secrets set NAME=value` for Edge Function secrets. Never put the s
 - Profile editing and publishing.
 - Public recipient pages at `/@username`.
 - Recipient lookup from the sender journey.
+- Recipient dashboard at `/dashboard` with recipient-safe gift history and separate totals per currency.
+- Withdrawal choices shown separately for bank and recipient-controlled wallet; payout execution is intentionally not enabled yet.
 - Recipient-safe gift ledger with sender metadata kept separate.
 - Hosted fiat checkout initialization through a server-side Edge Function.
 - Flutterwave webhook signature check and server-side transaction verification.
@@ -58,6 +60,10 @@ Set the webhook secret hash in Flutterwave Dashboard to the same value as `FLW_W
 The sender is redirected to Flutterwave-hosted checkout. Card/bank details are entered on the provider's page, not Little Happiness. The sender's email is supplied to the payment provider for receipt/checkout purposes and is not exposed to the recipient.
 
 The Edge Function defaults to NGN only. Additional fiat currencies require explicit configuration and provider approval. A Nigerian naira-card payment may settle in NGN even when another purchase currency is displayed; settlement currency must be confirmed for the actual account.
+
+## Web3 privacy gate
+
+See [Web3 privacy decisions](docs/WEB3_PRIVACY_DECISIONS.md). Direct wallet-to-contract payments expose public sender wallet metadata and are not compatible with a strong anonymity promise. No mainnet contract is enabled; a privacy-preserving flow and legal/security review must be completed first.
 
 ## Not live yet
 
