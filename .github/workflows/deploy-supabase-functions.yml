@@ -40,10 +40,10 @@ jobs:
           supabase login --token "$SUPABASE_ACCESS_TOKEN"
 
       - name: Deploy checkout function
-        run: supabase functions deploy create-fiat-checkout --project-ref jthutukoqdzabomsvxjm --no-verify-jwt
+        run: supabase functions deploy create-fiat-checkout --project-ref jthutukoqdzabomsvxjm --no-verify-jwt --yes
 
       - name: Deploy Flutterwave webhook
-        run: supabase functions deploy flutterwave-webhook --project-ref jthutukoqdzabomsvxjm --no-verify-jwt
+        run: supabase functions deploy flutterwave-webhook --project-ref jthutukoqdzabomsvxjm --no-verify-jwt --yes
 
       - name: Deploy payment verification
-        run: supabase functions deploy verify-fiat-payment --project-ref jthutukoqdzabomsvxjm --no-verify-jwt
+        run: supabase functions deploy verify-fiat-payment --project-ref jthutukoqdzabomsvxjm --no-verify-jwt --yes
