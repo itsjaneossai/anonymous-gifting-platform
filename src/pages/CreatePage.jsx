@@ -23,8 +23,8 @@ export default function CreatePage(){
  const [showPassword,setShowPassword]=useState(false);
  const [published,setPublished]=useState(false);
  const [oauthUser,setOauthUser]=useState(null);
- useEffect(()=>{let active=true;if(isSupabaseConfigured){supabase.auth.getSession().then(({data})=>{if(active&&data.session?.user)setOauthUser(data.session.user);});}return()=>{active=false;};},[]);
- const signInWithGoogle=async()=>{if(!isSupabaseConfigured){setStatus('Google sign-in is not connected yet.');setStatusKind('warning');return;}setBusy(true);setStatus('');try{const {error}=await supabase.auth.signInWithOAuth({provider:'google',options:{redirectTo:`+'`'+'${window.location.origin}/create`'+'}});if(error)throw error;}catch(error){setStatus(error?.message||'Google sign-in could not start. Please try again.');setStatusKind('warning');setBusy(false);}};
+ useEffect(()=>{let active=true;if(isSupabaseConfigured){supabase.auth.getSession().then(({data})=>{if(active&&data.session?.user){const user=data.session.user;setOauthUser(user);setForm(current=>({...current,displayName:current.displayName||user.user_metadata?.full_name||user.user_metadata?.name||'',email:user.email||''}));}});}return()=>{active=false;};},[]);
+ const signInWithGoogle=async()=>{if(!isSupabaseConfigured){setStatus('Google sign-in is not connected yet.');setStatusKind('warning');return;}setBusy(true);setStatus('');try{const {error}=await supabase.auth.signInWithOAuth({provider:'google',options:{redirectTo:window.location.origin+'/create'}});if(error)throw error;}catch(error){setStatus(error?.message||'Google sign-in could not start. Please try again.');setStatusKind('warning');setBusy(false);}};
  const update=(key)=>(event)=>{const value=key==='username'?event.target.value.replace(/[^A-Za-z0-9_]/g,'').slice(0,24):event.target.value;setForm(current=>({...current,[key]:value}));setPreview(false);};
  const publish=async(user)=>{
   const {error}=await supabase.from('profiles').update({
@@ -77,7 +77,7 @@ export default function CreatePage(){
     <label>Display name<input required minLength="2" maxLength="40" value={form.displayName} onChange={update('displayName')} placeholder="What should people call you?" autoComplete="nickname"/></label>
     <label>Choose your page username<div className="username-field"><span>@</span><input required pattern="[A-Za-z0-9_]{3,24}" minLength="3" maxLength="24" value={form.username} onChange={update('username')} placeholder="yourname" autoComplete="username" title="Use 3–24 letters, numbers or underscores."/></div><small>3–24 letters, numbers or underscores. Availability is checked when the page is saved.</small></label>
     </>}
-    <label>Email address<input required type="email" value={form.email} onChange={update('email')} placeholder="you@example.com" autoComplete="email"/></label>
+    {!oauthUser&&<label>Email address<input required type="email" value={form.email} onChange={update('email')} placeholder="you@example.com" autoComplete="email"/></label>}
     {mode!=='forgot'&&!oauthUser&&<label>Password<input required type={showPassword?'text':'password'} minLength={mode==='signup'?8:1} maxLength="72" value={form.password} onChange={update('password')} placeholder={mode==='signup'?'At least 8 characters':'Your password'} autoComplete={mode==='signup'?'new-password':'current-password'}/>{mode==='signup'&&<small>Use at least 8 characters.</small>}<button type="button" className="password-toggle" onClick={()=>setShowPassword(value=>!value)}>{showPassword?'Hide password':'Show password'}</button></label>}
     {mode==='signup'&&<>
     <label>A short message<textarea maxLength="180" rows="3" value={form.message} onChange={update('message')} placeholder="A little note for the people visiting your page…"/></label>
