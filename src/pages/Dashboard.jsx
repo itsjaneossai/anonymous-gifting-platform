@@ -21,6 +21,7 @@ export default function Dashboard(){
    ]);
    if(!active)return;
    if(profileError||giftError){setError('We could not load your dashboard. Please refresh and try again.');}
+   else if(profileData && !profileData.is_published){window.location.replace('/create');return;}
    else{setUser(current);setProfile(profileData);setGifts(giftData||[]);}
    setLoading(false);
   }
